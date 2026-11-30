@@ -1,0 +1,4 @@
+# For Apache hosting: point the document root at /public
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
