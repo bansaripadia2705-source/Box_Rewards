@@ -98,8 +98,10 @@ Run the automated tests from the project directory:
 php tests/run.php
 ```
 
-The tests use a temporary SQLite database and do not require a separate test
-database.
+By default, the test runner uses a temporary SQLite database. If you configure
+`DB_DRIVER=mysql`, it requires a dedicated database whose name ends in `_test`
+unless `ALLOW_DESTRUCTIVE_TESTS=1` is explicitly set. See [TESTS.md](TESTS.md)
+for coverage and the latest recorded result.
 
 ## Important for deployment
 
@@ -109,3 +111,5 @@ the demo accounts and data, serve it over HTTPS, and configure the web server
 so private files (including `.env`) cannot be accessed over HTTP.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for additional design details.
+See [ASSUMPTIONS.md](ASSUMPTIONS.md) for implementation assumptions and
+[AI_LOG.md](AI_LOG.md) for the AI-assisted work log.
